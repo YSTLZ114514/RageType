@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/68818b2313fe77bd06f6a7c5068ff3ef59d02b8a/conv_frontend.onnx",
+    "path": "Sotto/data/models/qwen3-asr-0.6b/conv_frontend.onnx",
+    "sha256": "D22DC4423E0940E49884E903D2EA2F7E5567C14FC1AED97E4E26D6B8F208EF9E"
+  },
+  {
+    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/68818b2313fe77bd06f6a7c5068ff3ef59d02b8a/decoder.int8.onnx",
+    "path": "Sotto/data/models/qwen3-asr-0.6b/decoder.int8.onnx",
+    "sha256": "4F6885BE5959AE26AF3089D38EE7972C5FAFBEEB1CF8D5E76EAB6D8B61CA5771"
+  },
+  {
+    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/68818b2313fe77bd06f6a7c5068ff3ef59d02b8a/encoder.int8.onnx",
+    "path": "Sotto/data/models/qwen3-asr-0.6b/encoder.int8.onnx",
+    "sha256": "60748D3E6744A57C9C91E1B17424A6C2990567E8ADCEB0783940C03ED98FA9D9"
+  },
+  {
+    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/68818b2313fe77bd06f6a7c5068ff3ef59d02b8a/tokenizer/merges.txt",
+    "path": "Sotto/data/models/qwen3-asr-0.6b/merges.txt",
+    "sha256": "8831E4F1A044471340F7C0A83D7BD71306A5B867E95FD870F74D0C5308A904D5"
+  },
+  {
+    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/68818b2313fe77bd06f6a7c5068ff3ef59d02b8a/tokenizer/tokenizer_config.json",
+    "path": "Sotto/data/models/qwen3-asr-0.6b/tokenizer_config.json",
+    "sha256": "4942D005604266809309CABC9F4E9CB89CE855D59B14681FDC0E1CC62EA26C4C"
+  },
+  {
+    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/68818b2313fe77bd06f6a7c5068ff3ef59d02b8a/tokenizer/vocab.json",
+    "path": "Sotto/data/models/qwen3-asr-0.6b/vocab.json",
+    "sha256": "CA10D7E9FB3ED18575DD1E277A2579C16D108E32F27439684AFA0E10B1440910"
+  },
+  {
+    "url": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "path": "Engine/qwen.gguf",
+    "sha256": "3605803B982CB64AEAD44F6C1B2AE36E3ACDB41D8E46C8A94C6533BC4C67E597"
+  },
+  {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13269/llama-b13269-bin-win-vulkan-x64.zip",
+    "path": "llama.zip",
+    "sha256": "54D8616D3D0578D1244D015A2A8C3402DA8ACFF10C6E5BE25F439BA4F4FF48D9",
+    "target": "Engine"
+  },
+  {
+    "url": "https://github.com/stofll/Sotto/releases/download/v0.4.4/Sotto-v0.4.4-windows-x64-portable.zip",
+    "path": "sotto.zip",
+    "sha256": "B064950929CAFCC96DCED10324048873EBD50027BA0F9F292115AA7BB7A2055D",
+    "target": "Sotto"
+  }
+]

@@ -1,0 +1,8 @@
+runtime/
+*.db*
+*.wav
+*.log
+*.gguf
+*.part
+.env*
+config.json
