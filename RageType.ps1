@@ -33,10 +33,27 @@ function Write-FirstConfig {
         auto_paste=$true; paste_auto_submit=$false; onboarding_completed=$true
         debug_save_recordings=$false; telemetry_enabled=$false; auto_start=$false
         recording_limit_minutes=15; history_retention_days=1; trim_silence=$true
+        text_formatting=@{
+            enabled=$true; custom_words=@(); dictionary_sets=@(); dictionary_spellings=@(); enabled_presets=@()
+        }
     }
     [IO.File]::WriteAllText($cfg,($config | ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
 }
 
+function Get-ActiveHotwordCount($settings){
+    $formatting=$settings.text_formatting
+    if(!$formatting){return 0}
+    $words=@()
+    if($formatting.enabled -ne $false){$words+=@($formatting.custom_words)}
+    foreach($set in @($formatting.dictionary_sets)){
+        if($set.enabled -ne $false){$words+=@($set.words)}
+    }
+    foreach($preset in @($formatting.enabled_presets)){
+        if($preset -is [string]){$words+=$preset}
+        elseif($preset.enabled -ne $false){$words+=@($preset.words)}
+    }
+    @($words | Where-Object {$_ -is [string] -and ![string]::IsNullOrWhiteSpace($_)} | Select-Object -Unique).Count
+}
 function Test-Hash($file,$expected){
     (Test-Path -LiteralPath $file -PathType Leaf) -and ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -eq $expected)
 }
@@ -95,6 +112,8 @@ if($Action -ne 'Start'){
     }
     $settings=Get-Content -LiteralPath $cfg -Raw -Encoding UTF8 | ConvertFrom-Json
     if($settings.ai_processing.base_url -ne "$endpoint/v1"){throw '当前配置未指向本地模型，请检查 Sotto 设置'}
+    $hotwordCount=Get-ActiveHotwordCount $settings
+    if($hotwordCount -ge 8){Write-Warning "当前启用了 $hotwordCount 个识别热词。大量常用词会偏置语音识别；静音误识别时先在 Sotto 的词库设置中停用宽泛词库，只保留少量必要专名。"}
     Write-Host '准备就绪。双击 Start.cmd 启动。'
     return
 }
