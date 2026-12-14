@@ -28,7 +28,7 @@ function Write-FirstConfig {
     $ai.pipeline_mode='hybrid'
     $ai.llm_late_answer='off'
     $config=@{
-        ai_processing=$ai; model='qwen3-asr-0.6b'; language='zh'; device='cpu'
+        ai_processing=$ai; model='qwen3-asr-0.6b'; language='auto'; device='cpu'
         ui_language='en'; hotkey='f8'; recording_mode='push_to_talk'
         auto_paste=$true; paste_auto_submit=$false; onboarding_completed=$true
         debug_save_recordings=$false; telemetry_enabled=$false; auto_start=$false
@@ -112,6 +112,9 @@ if($Action -ne 'Start'){
     }
     $settings=Get-Content -LiteralPath $cfg -Raw -Encoding UTF8 | ConvertFrom-Json
     if($settings.ai_processing.base_url -ne "$endpoint/v1"){throw '当前配置未指向本地模型，请检查 Sotto 设置'}
+    if($settings.model -eq 'qwen3-asr-0.6b' -and $settings.language -eq 'zh'){
+        Write-Warning 'Qwen3-ASR 固定中文时可能把静音识别为“系统”。建议将 Sotto 的识别语言改为自动。'
+    }
     $hotwordCount=Get-ActiveHotwordCount $settings
     if($hotwordCount -ge 8){Write-Warning "当前启用了 $hotwordCount 个识别热词。大量常用词会偏置语音识别；静音误识别时先在 Sotto 的词库设置中停用宽泛词库，只保留少量必要专名。"}
     Write-Host '准备就绪。双击 Start.cmd 启动。'
