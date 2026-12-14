@@ -6,6 +6,8 @@
 
 所以我给自己配了两个本地 AI。一个听我说了啥，一个把我说的那一大坨翻译成人话。最后按不按回车，归我。
 
+最爽的是切到 **Reframe + Sharpen（本地简化版）**，我连专业术语都不用会。Reframe 帮我把大白话换成行话，Sharpen 帮我说清楚到底要啥、怎么算做对了。我对着麦喷一堆弱智提示词，松手就能拿到一段更专业的需求。
+
 [**下载 Windows 版 ZIP**](https://github.com/YSTLZ114514/RageType/releases/latest/download/RageType-Windows-x64.zip) · [看三套提示词](prompts.json) · [反馈问题](https://github.com/YSTLZ114514/RageType/issues)
 
 ## 喷一句试试
