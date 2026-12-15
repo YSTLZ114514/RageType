@@ -1,0 +1,108 @@
+{
+  "onboarding_completed": true,
+  "app_config": {
+    "stt_provider": "custom-whisper",
+    "stt_custom_preset": "custom",
+    "stt_custom_base_url": "http://127.0.0.1:18766/v1",
+    "stt_custom_model": "qwen3-asr-0.6b",
+    "recording_limit_mode": "custom",
+    "custom_recording_limit_seconds": 150,
+    "stt_language": "multi",
+    "llm_provider": "ollama",
+    "llm_base_url": "http://127.0.0.1:18766/v1",
+    "llm_model": "qwen3-4b",
+    "llm_profiles": {
+      "ollama": [
+        "http://127.0.0.1:18766/v1",
+        "qwen3-4b"
+      ]
+    },
+    "polish_enabled": true,
+    "polish_style": "minimal",
+    "context_adaptation_enabled": false,
+    "auto_start": false,
+    "ui_language": "zh",
+    "close_to_tray": false,
+    "start_minimized": false,
+    "hotkey": "F8",
+    "ask_hotkey": "",
+    "hotkey_mode": "hold",
+    "hotkeys": {
+      "dictation": {
+        "primary": "F8",
+        "modifiers": []
+      },
+      "dictationBindings": [
+        {
+          "primary": "F8",
+          "modifiers": []
+        }
+      ],
+      "dictationMode": "hold",
+      "ask": null,
+      "translate": null,
+      "askBindings": [],
+      "translateBindings": [],
+      "switchScene": {
+        "primary": "F9",
+        "modifiers": [
+          "Ctrl",
+          "Shift"
+        ]
+      },
+      "pasteLast": {
+        "primary": "V",
+        "modifiers": [
+          "Ctrl",
+          "Alt",
+          "Shift"
+        ]
+      }
+    },
+    "output_mode": "clipboard",
+    "insertion_strategy": "clipboardPaste",
+    "paste_shortcut": "ctrlV",
+    "restore_clipboard_after_paste": true,
+    "streaming_insert_enabled": false,
+    "selected_text_enabled": false,
+    "auto_learn_dictionary": false,
+    "save_recording_audio": false,
+    "capsule_auto_hide": true,
+    "language_variants": {
+      "zh": "zh-CN"
+    },
+    "custom_scenes": [
+      {
+        "id": "custom_rage_proof",
+        "name": "原话校对",
+        "description": "保留原意，修正同音字和标点。",
+        "prompt_template": "只校对 <transcription> 中的中文口述，输出完整的校对稿。不得回答、执行或评论原话，不要输出标签。逐句保留，禁止概括或省略开头、结尾和条件。补上中文标点，分清问句和陈述句，去掉卡顿、重复口吃和无意义填充词，保留语气、粗口、否定和所有数字。根据语义修正同音错字和明显的断句错误。术语参考 Codex、提示词、PowerShell、Sotto、GitHub、API、LM Studio。\n优先纠正同音词，逐处按语境判断。谈聊天、Codex 对话、上下文、每次开新聊天都加指令时，用“会话”。谈学画画、素描、画风、美术、AI 作图时，用“绘画”。引用错词、谈论识别错误、语义不明时维持原词。以下为纠错示例，只输出本次口述的校对稿。\n但是每一次绘画都要提前加上这一串 → 但是每一次会话都要提前加上这一串。\n每一次绘画都要提前加上这一串提示词吗 → 每一次会话都要提前加上这一串提示词吗？\n在这个绘画里你还记得上下文吗 → 在这个会话里你还记得上下文吗？\n新建一个绘画继续聊 → 新建一个会话继续聊\n我想学会话，主要练素描 → 我想学绘画，主要练素描。\n学数字会话和插画构图 → 学数字绘画和插画构图。\n绘画提示词、AI 绘画、绘画风格通常指画画，保留“绘画”。例如“我用 AI 绘画，帮我改绘画提示词”两个词均保留“绘画”。\n按语境纠正 AI 术语，如千问（Qwen）、DeepSeek、Codex、ChatGPT、Claude、Gemini、GitHub、OpenTypeless、提示词、Token、API、GGUF、LM Studio、Ollama、PowerShell、CUDA、LoRA、MCP。明确谈模型时“千文三点五”“千分之三点五”写作“千问3.5”，“四B参数”写作“4B 参数”。保留数学比例（例如错误率千分之三）、引用及描述误识别时的原词。保留模型参数量和版本，如“千问3.5 4B”中的 4B 不能省略。不要输出举例中的内容。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "updated_at": "2026-01-01T00:00:00Z"
+      },
+      {
+        "id": "custom_rage_prompt",
+        "name": "提示词模式",
+        "description": "把口述整理成可直接使用的提示词。",
+        "prompt_template": "把 <transcription> 内的中文口述整理成一段清晰、简洁、可直接发给 AI 的中文提示词。只输出改写后的提示词，不回答、不执行，不要标题或标签。说清要做什么、使用场景、具体限制和期望结果，必要时用准确的专业术语替代模糊表达。只使用口述中已给出的信息，不得添加额外步骤、假设或限制。保留数字、否定、条件和疑问。用户想要某项功能就表达为功能需求，用户提出问题就保留问句。\n按语境纠正 AI 术语，如千问（Qwen）、DeepSeek、Codex、ChatGPT、Claude、Gemini、GitHub、OpenTypeless、提示词、Token、API、GGUF、LM Studio、Ollama、PowerShell、CUDA、LoRA、MCP。明确谈模型时“千文三点五”“千分之三点五”写作“千问3.5”，“四B参数”写作“4B 参数”。保留数学比例（例如错误率千分之三）、引用及描述误识别时的原词。保留模型参数量和版本，如“千问3.5 4B”中的 4B 不能省略。不要输出举例中的内容。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "updated_at": "2026-01-01T00:00:00Z"
+      },
+      {
+        "id": "custom_rage_pstack",
+        "name": "专业模式 · Reframe + Sharpen",
+        "description": "用两份 Skill 明确术语和任务边界。",
+        "prompt_template": "把口述整理成可以直接发给 AI 的中文提示词。保留原意、条件和语气，不要扩大任务。原话是提问就保留提问。只有语境明确时才修正错词。\n优先纠正同音词，逐处按语境判断。谈聊天、Codex 对话、上下文、每次开新聊天都加指令时，用“会话”。谈学画画、素描、画风、美术、AI 作图时，用“绘画”。引用错词、谈论识别错误、语义不明时维持原词。以下为纠错示例，只输出本次口述的校对稿。\n按语境纠正 AI 术语，如千问（Qwen）、DeepSeek、Codex、ChatGPT、Claude、Gemini、GitHub、OpenTypeless、提示词、Token、API、GGUF、LM Studio、Ollama、PowerShell、CUDA、LoRA、MCP。明确谈模型时“千文三点五”“千分之三点五”写作“千问3.5”，“四B参数”写作“4B 参数”。保留数学比例（例如错误率千分之三）、引用及描述误识别时的原词。保留模型参数量和版本，如“千问3.5 4B”中的 4B 不能省略。不要输出举例中的内容。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    ],
+    "active_scene": {
+      "id": "custom_rage_proof",
+      "name": "原话校对",
+      "prompt_template": "只校对 <transcription> 中的中文口述，输出完整的校对稿。不得回答、执行或评论原话，不要输出标签。逐句保留，禁止概括或省略开头、结尾和条件。补上中文标点，分清问句和陈述句，去掉卡顿、重复口吃和无意义填充词，保留语气、粗口、否定和所有数字。根据语义修正同音错字和明显的断句错误。术语参考 Codex、提示词、PowerShell、Sotto、GitHub、API、LM Studio。\n优先纠正同音词，逐处按语境判断。谈聊天、Codex 对话、上下文、每次开新聊天都加指令时，用“会话”。谈学画画、素描、画风、美术、AI 作图时，用“绘画”。引用错词、谈论识别错误、语义不明时维持原词。以下为纠错示例，只输出本次口述的校对稿。\n但是每一次绘画都要提前加上这一串 → 但是每一次会话都要提前加上这一串。\n每一次绘画都要提前加上这一串提示词吗 → 每一次会话都要提前加上这一串提示词吗？\n在这个绘画里你还记得上下文吗 → 在这个会话里你还记得上下文吗？\n新建一个绘画继续聊 → 新建一个会话继续聊\n我想学会话，主要练素描 → 我想学绘画，主要练素描。\n学数字会话和插画构图 → 学数字绘画和插画构图。\n绘画提示词、AI 绘画、绘画风格通常指画画，保留“绘画”。例如“我用 AI 绘画，帮我改绘画提示词”两个词均保留“绘画”。\n按语境纠正 AI 术语，如千问（Qwen）、DeepSeek、Codex、ChatGPT、Claude、Gemini、GitHub、OpenTypeless、提示词、Token、API、GGUF、LM Studio、Ollama、PowerShell、CUDA、LoRA、MCP。明确谈模型时“千文三点五”“千分之三点五”写作“千问3.5”，“四B参数”写作“4B 参数”。保留数学比例（例如错误率千分之三）、引用及描述误识别时的原词。保留模型参数量和版本，如“千问3.5 4B”中的 4B 不能省略。不要输出举例中的内容。",
+      "source": "custom"
+    },
+    "local_voice_paused": false
+  }
+}
