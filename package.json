@@ -21,7 +21,7 @@
     "url": "https://github.com/tover0314-w/opentypeless/issues"
   },
   "author": "OpenTypeless Contributors",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build && node scripts/verify-onboarding-css.mjs dist",

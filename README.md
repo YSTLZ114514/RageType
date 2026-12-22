@@ -22,3 +22,7 @@ Windows 桌面定制版，基于 [OpenTypeless 1.1.100](https://github.com/tover
 ## 来源与许可
 
 本仓库是独立维护的源码快照，不是官方发行版。保留 [OpenTypeless MIT 许可证](LICENSE)、[第三方声明](THIRD_PARTY_NOTICES.md) 和 [上游说明](README.upstream.md)。专业模式包含 [Cursor pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) 的两份 Skill，见 [MIT 许可证](windows-voice/PSTACK-LICENSE.txt)。模型、Python 和推理引擎需另行获取，遵循各自许可。上游下载和更新不包含本定制版改动。
+
+## 许可范围
+
+本仓库中由 YSTLZ114514 有权授权的原创部分采用 [MITNC-1.0](LICENSE)，排除 Anthropic 等协议列明的主体，其他使用者可按条款商用。上游代码和第三方内容沿用各自许可，既有授权保持有效。

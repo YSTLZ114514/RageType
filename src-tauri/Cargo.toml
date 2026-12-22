@@ -3,7 +3,7 @@ name = "opentypeless"
 version = "1.1.100"
 description = "AI-powered speech-to-text and text polishing desktop app"
 authors = ["OpenTypeless Contributors"]
-license = "MIT"
+license-file = "../LICENSE"
 edition = "2021"
 rust-version = "1.90"
 
